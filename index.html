@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>meetintune · Send it anything. Get back what it means.</title>
-<meta name="description" content="meetintune is a health companion on WhatsApp for women in their 40s and 50s. Send your lab reports, period dates, a photo of your lunch or a voice note in Hindi. It remembers your health and explains it back in plain words.">
-<meta property="og:title" content="meetintune · Send it anything. Get back what it means.">
+<title>meetintune · Your perimenopause, finally explained</title>
+<meta name="description" content="meetintune is a health companion on WhatsApp for women in perimenopause. Send your lab reports, period dates, a photo of your lunch or a voice note in Hindi. It remembers your health and explains it back in plain words.">
+<meta property="og:title" content="meetintune · Your perimenopause, finally explained">
 <meta property="og:description" content="Your lab reports, period dates and meals, remembered and explained on WhatsApp. English, Hindi or Hinglish. No app to download.">
 <meta property="og:image" content="https://meetintune.com/pilot/brand/intune-profile-1024.png">
 <link rel="icon" type="image/svg+xml" href="/pilot/brand/intune-profile.svg">
@@ -35,7 +35,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font
 a{color:inherit}
 .wrap{max-width:1140px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
 h1,h2,h3{margin:0;text-wrap:balance}
-h1{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1.05;letter-spacing:-.02em}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,4.1vw,3.2rem);line-height:1.05;letter-spacing:-.02em}
 h2{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.1;letter-spacing:-.01em}
 h3{font-size:1.1rem;font-weight:800}
 p{margin:0}
@@ -254,11 +254,11 @@ footer nav{position:static;background:none;border:0;backdrop-filter:none;display
 <header class="hero" id="top">
   <div class="wrap">
     <div class="hero-copy">
-      <span class="eyebrow">For women in their 40s and 50s · On WhatsApp</span>
-      <h1>Send it anything.<br>Get back <span class="hl">what it means.</span></h1>
-      <p class="wow-line" aria-live="polite"><span id="wowText">Explains your blood report in plain Hindi.</span></p>
+      <span class="eyebrow">For women in perimenopause · On WhatsApp</span>
+      <h1>Your perimenopause,<br><span class="hl">finally explained.</span></h1>
+      <p class="wow-line" aria-live="polite"><span id="wowText">Spots what changed between your March and November reports.</span></p>
       <p class="hero-hi">Kuch bhi bhejo. meetintune samjhayega.</p>
-      <p class="hero-sub">Your lab reports, period dates, a photo of your thali, a voice note in Hindi. meetintune remembers your health and explains it back, like a big sister who knows women's health.</p>
+      <p class="hero-sub">Send your blood reports, period dates, a photo of your thali or a voice note on WhatsApp. meetintune remembers all of it, spots what's changing and tells you what it means in plain words, like a big sister who knows women's health.</p>
       <form class="ask" id="ask" aria-label="Send meetintune a message on WhatsApp">
         <input id="askText" type="text" autocomplete="off" placeholder="e.g. my period is 10 days late" aria-label="Your message to meetintune">
         <button class="btn btn-wa" type="submit"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg><span>Send on WhatsApp</span></button>
@@ -600,7 +600,7 @@ document.querySelectorAll('.feat,.sis,.step,.vs-card,.card').forEach(el=>el.clas
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'))}
 
 // rotating wow line (first line is visible without script)
-const WOW=["Explains your blood report in plain Hindi.","Compares March with November, even from different labs.","Counts your period gaps, so you don't have to.","Turns a photo of your thali into protein numbers.","Writes your gynae's page for you.","Reminds you of every pill, in your own words.","Listens at 3 am, when everyone else is asleep."];
+const WOW=["Spots what changed between your March and November reports.","Tells you how late your period is, by your own cycle.","Explains every line of your blood report in plain words.","Turns a photo of your thali into protein numbers.","Writes a one-page summary your gynae can read in a minute.","Reminds you of every pill, in your own words.","Listens at 3 am, in English, Hindi or Hinglish."];
 let wi=0;const wt=document.getElementById('wowText');
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(()=>{wt.classList.add('swap');setTimeout(()=>{wi=(wi+1)%WOW.length;wt.textContent=WOW[wi];wt.classList.remove('swap')},350)},2800)}
 </script>
