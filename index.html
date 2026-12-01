@@ -152,6 +152,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media (max-width:1060px){.f1{left:0}.f2{right:0}.f3{left:0}}
 @media (max-width:900px){.stage{min-height:680px}}
+@media (max-width:620px){.stage{min-height:0;padding-block:18px 8px}}
 @media (max-width:620px){.float{display:none}}
 .up{color:var(--green-text);font-weight:800}.down{color:var(--coral-text);font-weight:800}
 .gapbar{display:flex;align-items:flex-end;gap:5px;height:42px;margin-top:6px}
@@ -524,7 +525,7 @@ async function play(key){
 const heroChips=document.getElementById('heroChips');
 Object.entries(SC).forEach(([k,v])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.sc=k;b.id='chip-'+k;b.textContent=v.label;b.setAttribute('aria-pressed','false');b.onclick=()=>{play(k);stopAuto()};heroChips.appendChild(b)});
 const grid=document.getElementById('featGrid');
-FEAT.forEach(([k,ico,h,p,say])=>{const d=document.createElement('button');d.type='button';d.className='feat';d.style.textAlign='left';d.style.font='inherit';d.style.color='inherit';d.innerHTML='<span class="ico">'+ico+'</span><h3>'+h+'</h3><p class="muted">'+p+'</p><span class="say">'+say+'</span>';d.onclick=()=>{play(k);stopAuto();document.getElementById('top').scrollIntoView({behavior:'smooth'})};grid.appendChild(d)});
+FEAT.forEach(([k,ico,h,p,say])=>{const d=document.createElement('button');d.type='button';d.className='feat';d.style.textAlign='left';d.style.font='inherit';d.style.color='inherit';d.innerHTML='<span class="ico">'+ico+'</span><h3>'+h+'</h3><p class="muted">'+p+'</p><span class="say">'+say+'</span>';d.onclick=()=>{play(k);stopAuto();document.querySelector('.phone').scrollIntoView({behavior:'smooth',block:'center'})};grid.appendChild(d)});
 // autoplay through scenes until the visitor picks one
 const order=['report','periods','compare','thali','doctor','sister','remind'];let ai=0,timer=null;
 async function auto(){await play(order[ai%order.length]);ai++;timer=setTimeout(auto,4200)}
