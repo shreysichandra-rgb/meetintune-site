@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>meetintune for Maa · Send it to Maa on WhatsApp</title>
+<meta name="description" content="Maa won't download an app. She's already on WhatsApp. Send her meetintune: it explains her reports in simple Hindi, keeps her period dates and gets her ready for the doctor.">
+<meta property="og:title" content="Maa won't download an app. She's already on WhatsApp.">
+<meta property="og:description" content="Send her meetintune. It explains her reports in simple Hindi and remembers everything for her next doctor visit.">
+<meta property="og:image" content="https://meetintune.com/pilot/brand/intune-profile-1024.png">
+<link rel="icon" type="image/svg+xml" href="/pilot/brand/intune-profile.svg">
+<link rel="stylesheet" href="/pilot/fonts-20261012.css">
+<style>
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:600 700;font-display:swap;src:url(/pilot/images/fraunces-latin.woff2) format("woff2")}
+/* Layout: same system as the meetintune homepage. Hero with a playable 3-step story phone; tabs-vs-reply switch; tier list; what it does for her; message builder; steps; FAQ; closing CTA */
+:root{
+  --bg:#f7f6fb; --surface:#ffffff; --ink:#1b1d3a; --muted:#5d6080; --line:#e3e3ef;
+  --blue:#4059dc; --blue-soft:#e8ebfd; --coral:#f07360; --coral-soft:#fde9e5;
+  --chat-bg:#efeae2; --her:#d9fdd3; --bot:#ffffff; --wa:#117e3f; --coral-text:#c2452f; --green-text:#137a43; --on-blue:#ffffff;
+  --display:"Fraunces",Georgia,serif; --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111327; --surface:#1a1d38; --ink:#eef0ff; --muted:#a9adcf; --line:#2c3058;
+  --blue:#7d8ff0; --blue-soft:#222850; --coral:#f58f7f; --coral-soft:#3a2328;
+  --chat-bg:#0e1a20; --her:#145c46; --bot:#1f2c33; --wa:#117e3f; --coral-text:#f58f7f; --green-text:#5fd39a; --on-blue:#111327; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111327; --surface:#1a1d38; --ink:#eef0ff; --muted:#a9adcf; --line:#2c3058;
+  --blue:#7d8ff0; --blue-soft:#222850; --coral:#f58f7f; --coral-soft:#3a2328;
+  --chat-bg:#0e1a20; --her:#145c46; --bot:#1f2c33; --wa:#117e3f; --coral-text:#f58f7f; --green-text:#5fd39a; --on-blue:#111327; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+img{max-width:100%}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1.05;letter-spacing:-.02em}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.1;letter-spacing:-.01em}
+h3{font-size:1.1rem;font-weight:800}
+p{margin:0}
+.muted{color:var(--muted)}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--coral-text)}
+.hl{background:linear-gradient(transparent 58%,var(--coral-soft) 58%);padding:0 .1em}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--bg)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;text-decoration:none}
+.brand small{font-weight:700;font-size:.8rem;color:var(--coral-text);background:var(--coral-soft);padding:2px 8px;border-radius:999px;white-space:nowrap}
+@media (max-width:400px){.brand small{display:none}}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--blue);display:grid;place-items:center}
+.navlinks{display:flex;gap:22px;font-size:.95rem;font-weight:600}
+.navlinks a{text-decoration:none;color:var(--muted)}
+@media (max-width:760px){.navlinks{display:none}}
+.btn{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:800;border:0;border-radius:999px;cursor:pointer;text-decoration:none;transition:transform .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.chip:focus-visible,.seg button:focus-visible,summary:focus-visible,.tier:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.btn-wa{background:var(--wa);color:#fff;padding:14px 24px;font-size:1.02rem;box-shadow:0 8px 24px color-mix(in srgb,var(--wa) 35%,transparent)}
+.btn-ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);padding:12px 20px}
+.btn-sm{padding:9px 16px;font-size:.9rem;white-space:nowrap}
+.short{display:none}
+@media (max-width:520px){.long{display:none}.short{display:inline}}
+.wa-ico{width:20px;height:20px}
+.hero{padding-block:56px 40px;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;z-index:0;pointer-events:none}
+.hero::before{width:520px;height:520px;background:var(--coral-soft);right:-80px;top:20px}
+.hero::after{width:380px;height:380px;background:var(--blue-soft);right:260px;bottom:-120px}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero{padding-block:32px 24px}}
+.hero-copy{display:flex;flex-direction:column;gap:20px;min-width:0}
+.hero-sub{font-size:1.18rem;color:var(--muted);max-width:36ch}
+.wow-line{font-size:1.15rem;font-weight:800;min-height:1.6em;display:flex;align-items:center;gap:10px}
+@media (max-width:620px){.wow-line{min-height:3.1em}}
+.wow-line::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--coral);flex:none;animation:pulse 1.6s ease-in-out infinite}
+#wowText{transition:opacity .35s ease, transform .35s ease}
+#wowText.swap{opacity:0;transform:translateY(6px)}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.fine{font-size:.88rem;color:var(--muted)}
+.prompts{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.92rem;font-weight:700;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--blue)}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+.stage{position:relative;display:grid;place-items:center;min-height:700px}
+@media (max-width:900px){.stage{min-height:640px}}
+.phone{position:relative;z-index:2;width:min(330px,88vw);height:600px;border-radius:44px;background:#0d0d14;padding:12px;box-shadow:0 30px 70px rgba(27,29,58,.28)}
+@media (max-width:900px){.phone{height:560px}}
+.screen{height:100%;border-radius:34px;overflow:hidden;display:flex;flex-direction:column;background:var(--chat-bg)}
+.wa-head{display:flex;align-items:center;gap:10px;padding:14px 14px 10px;background:var(--surface);border-bottom:1px solid var(--line)}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
+.av.maa{background:var(--coral)}.av.mi{background:var(--blue)}
+.wa-name{font-weight:800;font-size:.95rem;line-height:1.1}
+.wa-status{font-size:.75rem;color:var(--green-text);font-weight:600}
+.chat{flex:1;overflow-y:auto;padding:14px 10px;display:flex;flex-direction:column;gap:8px}
+.bubble{max-width:86%;padding:8px 11px 6px;border-radius:12px;font-size:.88rem;line-height:1.42;box-shadow:0 1px 1px rgba(0,0,0,.08);animation:pop .28s ease both;white-space:pre-line}
+.bubble.me{align-self:flex-end;background:var(--her);border-top-right-radius:4px}
+.bubble.them{align-self:flex-start;background:var(--bot);border-top-left-radius:4px}
+.bubble .t{display:block;text-align:right;font-size:.66rem;color:var(--muted);margin-top:2px}
+.fwd{font-size:.72rem;font-style:italic;color:var(--muted);margin-bottom:2px}
+.attach{display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--surface) 70%,transparent);border-radius:8px;padding:7px 9px;font-weight:700;font-size:.8rem}
+.lnk{color:var(--blue);text-decoration:underline;word-break:break-all}
+.typing{align-self:flex-start;background:var(--bot);border-radius:12px;padding:10px 14px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.sample{position:absolute;top:22px;right:26px;z-index:3;font-size:.65rem;font-weight:800;letter-spacing:.08em;background:#c2452f;color:#fff;padding:3px 8px;border-radius:999px}
+.step-tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);z-index:3;background:var(--ink);color:var(--bg);font-size:.75rem;font-weight:800;padding:5px 12px;border-radius:999px;white-space:nowrap}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.float{position:absolute;z-index:3;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 14px 34px rgba(27,29,58,.14);font-size:.82rem;max-width:200px;animation:bob 6s ease-in-out infinite}
+.float b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.f1{top:0;left:-10px}.f2{bottom:160px;right:-34px;animation-delay:-2s}.f3{bottom:0;left:-10px;animation-delay:-4s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (max-width:1060px){.f1{left:0}.f2{right:0}.f3{left:0}}
+@media (max-width:620px){.float{display:none}}
+section{padding-block:72px}
+@media (max-width:700px){section{padding-block:52px}}
+.center{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.lead{font-size:1.12rem;color:var(--muted);max-width:60ch}
+.band{background:var(--surface);border-block:1px solid var(--line)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;min-width:0}
+/* moments */
+.moments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
+@media (max-width:900px){.moments{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.moments{grid-template-columns:1fr}}
+.moment{background:var(--bg);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0;border-top:4px solid var(--coral)}
+.moment q{font-family:var(--display);font-size:1.2rem;font-weight:700;quotes:"\201C" "\201D"}
+/* tabs vs reply */
+.vs{display:grid;grid-template-columns:1fr 1.1fr;gap:34px;align-items:center}
+@media (max-width:820px){.vs{grid-template-columns:1fr}}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.seg button{font:inherit;font-weight:800;font-size:.9rem;border:0;background:none;color:var(--muted);padding:8px 16px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--blue);color:var(--on-blue)}
+.browser{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.tabsbar{display:flex;gap:4px;padding:8px;background:var(--bg);overflow:hidden}
+.tabsbar span{flex:1 0 auto;min-width:0;max-width:110px;font-size:.68rem;padding:6px 8px;border-radius:8px 8px 0 0;background:var(--surface);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.gbody{padding:18px;display:flex;flex-direction:column;gap:10px;font-size:.9rem}
+.gbody .res{border-left:3px solid var(--line);padding-left:10px;color:var(--muted)}
+.gbody .res b{color:var(--blue);display:block}
+.reply{padding:18px;background:var(--chat-bg)}
+.reply .bubble{max-width:100%}
+/* tier list */
+.tiers{display:flex;flex-direction:column;gap:8px;margin-top:30px;max-width:760px;margin-inline:auto;width:100%}
+.tier{display:grid;grid-template-columns:64px 1fr;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface);text-align:left;font:inherit;color:inherit;padding:0;width:100%}
+.tier .lbl{display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.6rem;color:#1b1d3a}
+.tier .what{padding:14px 16px;font-weight:700;display:flex;align-items:center;gap:10px;min-width:0}
+.tier .what span{font-weight:500;color:var(--muted);font-size:.9rem}
+.t-s .lbl{background:#ffd76a}.t-a .lbl{background:#ffb47a}.t-b .lbl{background:#ffd0b8}.t-c .lbl{background:#e7d7ff}.t-d .lbl{background:#cfe3ff}
+.t-s .what{color:var(--muted)}
+.t-s.revealed{border-color:var(--blue);box-shadow:0 10px 30px color-mix(in srgb,var(--blue) 25%,transparent)}
+.t-s.revealed .what{color:var(--ink)}
+/* features */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+@media (max-width:880px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.grid3{grid-template-columns:1fr}}
+.feat{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.feat .ico{font-size:1.5rem}
+.feat .say{font-size:.9rem;color:var(--blue);font-weight:700}
+/* composer */
+.composer{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+@media (max-width:860px){.composer{grid-template-columns:1fr}}
+.draft{background:var(--chat-bg);border-radius:18px;padding:16px;border:1px solid var(--line);margin-top:14px}
+.draft .bubble{max-width:100%;font-size:.95rem}
+.draft-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+#copied{font-size:.9rem;font-weight:800;color:var(--blue)}
+/* steps + faq + final */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px;counter-reset:s}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.step::before{counter-increment:s;content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--blue);color:var(--on-blue);font-weight:800;display:grid;place-items:center}
+.faq{max-width:760px;margin:30px auto 0;display:flex;flex-direction:column;gap:10px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--blue);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:var(--muted)}
+.final{background:var(--blue);color:var(--on-blue);border-radius:32px;padding:56px 28px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
+.final h2{color:var(--on-blue)}
+.final .fine{color:var(--on-blue);opacity:.85}
+footer{padding-block:34px;font-size:.88rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer nav{position:static;background:none;border:0;backdrop-filter:none;display:flex;gap:16px;flex-wrap:wrap}
+.reveal{transform:translateY(18px);transition:transform .6s ease}
+.reveal.in{transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="logo"><svg width="20" height="20" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="32" r="12" fill="#f07360"/><path d="M22 72c0-18 12-26 28-26s28 8 28 26" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round"/></svg></span>meetintune <small>for Maa</small></a>
+    <div class="navlinks"><a href="#story">How it works</a><a href="#what">What she gets</a><a href="#message">The message</a><a href="#faq">FAQ</a></div>
+    <a class="btn btn-wa btn-sm" href="#message"><span class="long">Send it to Maa</span><span class="short">Send to Maa</span></a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">For daughters and sons</span>
+      <h1>Maa won't download an app.<br><span class="hl">She's already on WhatsApp.</span></h1>
+      <p class="wow-line" aria-live="polite"><span id="wowText">Explains Maa's blood report in simple Hindi.</span></p>
+      <p class="hero-sub">Send her meetintune. She sends it her reports, period dates and meals, and it explains them and remembers everything. You stop being her 1 am report Googler.</p>
+      <div class="cta-row">
+        <a class="btn btn-wa" id="heroSend" href="#message" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Send it to Maa</a>
+        <a class="btn btn-ghost" href="#message">Change the message</a>
+      </div>
+      <p class="fine">One message from you, one tap from her. No app, no password, nothing to set up on your phone.</p>
+      <div>
+        <p class="fine" style="margin-bottom:8px;font-weight:700">Watch the story:</p>
+        <div class="prompts" id="storyChips" role="group" aria-label="Choose a step of the story"></div>
+      </div>
+    </div>
+    <div class="stage" id="story" aria-label="Sample WhatsApp story">
+      <div class="float f2"><b>Her periods</b>Gaps counted, every month</div>
+      <div class="float f3"><b>Her report</b>Explained in Hindi, in a minute</div>
+      <div class="phone">
+        <span class="step-tag" id="stepTag">1 · You send it to Maa</span>
+        <span class="sample">SAMPLE</span>
+        <div class="screen">
+          <div class="wa-head"><span class="av maa" id="av">M</span><div><div class="wa-name" id="waName">Maa</div><div class="wa-status" id="waStatus">online</div></div></div>
+          <div class="chat" id="chat" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap center">
+    <span class="eyebrow">Sound familiar?</span>
+    <h2>You worry. She says <span class="hl">"sab theek hai."</span></h2>
+  </div>
+  <div class="wrap moments">
+    <div class="moment reveal"><q>Report bhej di hai, dekh lena beta.</q><p class="muted">A blurry photo at 11 pm. You open 14 Google tabs and understand less than before.</p></div>
+    <div class="moment reveal"><q>Last period kab aaya tha?</q><p class="muted">The gynae asks. Maa looks at you. You look at the ceiling.</p></div>
+    <div class="moment reveal"><q>Bas umar ho rahi hai.</q><p class="muted">Bad nights, tiredness, mood swings. All brushed off as age.</p></div>
+    <div class="moment reveal"><q>Tum busy ho, rehne do.</q><p class="muted">You're in another city. You can't go to every appointment.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap vs">
+    <div>
+      <span class="eyebrow">Be honest</span>
+      <h2 style="margin-top:10px">Googling Maa's report doesn't help. <span class="hl">This does.</span></h2>
+      <p class="lead" style="margin-top:14px">Flip the switch. Same report, two very different nights.</p>
+      <div class="seg" role="group" aria-label="Compare" style="margin-top:20px">
+        <button type="button" id="vs-g" data-v="g" aria-pressed="true">You, Googling</button>
+        <button type="button" id="vs-m" data-v="m" aria-pressed="false">meetintune</button>
+      </div>
+    </div>
+    <div id="vsBox" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap center">
+    <span class="eyebrow">A tier list nobody asked for</span>
+    <h2>How Maa stores her reports</h2>
+    <p class="lead">Every family has one of these. Tap S tier.</p>
+  </div>
+  <div class="wrap tiers">
+    <button type="button" class="tier t-s" id="tierS" aria-pressed="false"><span class="lbl">S</span><span class="what" id="tierSText">Empty… for now. Tap to reveal.</span></button>
+    <div class="tier t-a"><span class="lbl">A</span><span class="what">The plastic folder <span>from 2014</span></span></div>
+    <div class="tier t-b"><span class="lbl">B</span><span class="what">The cupboard <span>under the sarees</span></span></div>
+    <div class="tier t-c"><span class="lbl">C</span><span class="what">Forwarded to 4 relatives <span>on WhatsApp</span></span></div>
+    <div class="tier t-d"><span class="lbl">D</span><span class="what">"Doctor ke paas hi hai" <span>(it is not)</span></span></div>
+  </div>
+</section>
+
+<section id="what">
+  <div class="wrap center">
+    <span class="eyebrow">What Maa gets</span>
+    <h2>She sends it anything. <span class="hl">It tells her what it means.</span></h2>
+    <p class="lead">One private WhatsApp chat. She types, sends a photo or a voice note, in Hindi, Hinglish or English.</p>
+  </div>
+  <div class="wrap grid3">
+    <div class="feat reveal"><span class="ico">🧾</span><h3>Her reports, explained</h3><p class="muted">What's in range, what isn't, what to ask the doctor. Send another months later and it says what changed.</p></div>
+    <div class="feat reveal"><span class="ico">📅</span><h3>Her period dates, kept</h3><p class="muted">Gaps, her usual length, how late this one is. By her own cycle.</p><span class="say">"Period aaj aaya"</span></div>
+    <div class="feat reveal"><span class="ico">🍛</span><h3>Her thali, counted</h3><p class="muted">A photo becomes about-numbers for protein and calories, against her own goal.</p></div>
+    <div class="feat reveal"><span class="ico">⏰</span><h3>Her reminders, her words</h3><p class="muted">Medicines, tests, walks. Even by a Hindi voice note.</p><span class="say">"Har Sunday 9 baje Vitamin D yaad dilana"</span></div>
+    <div class="feat reveal"><span class="ico">🤍</span><h3>A sister who checks in</h3><p class="muted">It asks how she slept, sends a Sunday summary, and nudges her to see the doctor she keeps putting off.</p></div>
+    <div class="feat reveal"><span class="ico">🩺</span><h3>A page for her gynae</h3><p class="muted">Every period gap counted, each test with its cycle day, her questions. Ready to show.</p></div>
+  </div>
+</section>
+
+<section class="band" id="message">
+  <div class="wrap composer">
+    <div>
+      <span class="eyebrow">The message for Maa</span>
+      <h2 style="margin-top:10px">Pick her language. <span class="hl">Send it in one tap.</span></h2>
+      <p class="lead" style="margin-top:14px">The message and her link are already written. Change the words if you like.</p>
+      <p class="fine" style="margin-top:14px">Tip: send it right after a call, while she's in a good mood. Or set it up together on your next visit home.</p>
+    </div>
+    <div>
+      <div class="seg" role="group" aria-label="Message language">
+        <button type="button" id="ml-hg" data-lang="hinglish" aria-pressed="true">Hinglish</button>
+        <button type="button" id="ml-hi" data-lang="hindi" aria-pressed="false">हिंदी</button>
+        <button type="button" id="ml-en" data-lang="english" aria-pressed="false">English</button>
+      </div>
+      <div class="draft"><div class="bubble me" id="draftText" aria-live="polite"></div></div>
+      <div class="draft-actions">
+        <a class="btn btn-wa" id="sendBtn" href="#" target="_blank" rel="noopener">Open WhatsApp and pick Maa</a>
+        <button class="btn btn-ghost" id="copyBtn" type="button">Copy message</button>
+        <span id="copied" hidden>Copied</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap center"><span class="eyebrow">Setting it up</span><h2>One minute. <span class="hl">Zero tech support calls.</span></h2></div>
+  <div class="wrap steps">
+    <div class="step reveal"><h3>You send the message</h3><p class="muted">Tap "Send it to Maa" and pick her chat. Done on your side.</p></div>
+    <div class="step reveal"><h3>She taps the link</h3><p class="muted">It opens a chat with meetintune. She presses send. We let her in within a day.</p></div>
+    <div class="step reveal"><h3>She sends her first report</h3><p class="muted">A photo from the plastic folder is enough. It explains it and remembers it for next time.</p></div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap center"><span class="eyebrow">Questions children ask</span><h2>Before you send it</h2></div>
+  <div class="wrap faq">
+    <details><summary>Is meetintune a doctor?</summary><p>No. It explains her reports and records in plain words, suggests simple things to try, and helps her get ready for her doctor. It never diagnoses or prescribes.</p></details>
+    <details><summary>Maa isn't good with technology. Will she manage?</summary><p>If she can send a photo or a voice note on WhatsApp, she can use meetintune. No app, no form, no password.</p></details>
+    <details><summary>Will I see her messages?</summary><p>No. It's her own private chat. If she wants you in the loop, she can forward you her Sunday summary or her doctor page.</p></details>
+    <details><summary>Which languages does it speak?</summary><p>Hindi, Hinglish and English. It replies in the language she writes in.</p></details>
+    <details><summary>Can I set it up from my phone for her?</summary><p>The chat needs to be on her own WhatsApp, so her history stays with her. You send the message; she taps the link once.</p></details>
+    <details><summary>Can I use it myself?</summary><p>Yes, if you're a woman in your 40s or 50s. That's who it's built for.</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="final">
+      <h2>Next time she says "sab theek hai," she'll have her reports to back it up.</h2>
+      <p style="font-size:1.1rem;max-width:46ch">Send her the message tonight. It takes her one tap to start.</p>
+      <a class="btn btn-wa" href="#message">Write the message for Maa</a>
+      <p class="fine">No app · Hindi, Hinglish, English · Her chat stays hers</p>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 meetintune · Not a medical service. In an emergency, call 112.</span><nav aria-label="Footer"><a href="/">Home</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a><a href="/data-deletion.html">Delete my data</a></nav></div></footer>
+
+<script>
+// Her joining link. Add ?code=YOURCODE to this page's address once a code exists, and it goes into the link.
+const qcode=(new URLSearchParams(location.search).get('code')||'').toUpperCase();
+const CODE=/^[A-Z0-9]{4,24}$/.test(qcode)?qcode:'';
+const joinLink='https://wa.me/918147494303?text='+encodeURIComponent(CODE?'Hi meetintune, my code is '+CODE:'Hi');
+const now=()=>{const d=new Date();return d.getHours().toString().padStart(2,'0')+":"+d.getMinutes().toString().padStart(2,'0')};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+// story phone
+const STORY={
+  send:{tag:'1 · You send it to Maa',who:'Maa',av:['M','maa'],msgs:[
+    ['me','Maa, yeh dekho 🙂 WhatsApp pe hi hai, koi app nahi. Apni reports bhejo, yeh simple Hindi mein samjhayega.\n\nwa.me/918147494303',{fwd:true}],
+    ['them','Theek hai beta, try karti hoon 🙂']]},
+  report:{tag:'2 · Maa sends her report',who:'meetintune',av:['',"mi"],msgs:[
+    ['me','',{attach:'🧾 Blood report, Nov'}],
+    ['them','Zyada tar sab range mein hai 👍 Do cheezein:\n• Haemoglobin 10.8 se 11.9 hua, March se behtar.\n• Vitamin D 18 hai (range 30–100). Doctor se poochiye supplement lena chahiye ya nahi.']]},
+  reply:{tag:'3 · Maa messages you',who:'Maa',av:['M','maa'],msgs:[
+    ['them','Beta, isne meri report samjha di 😌 Aur doctor ke liye ek page bhi bana diya.'],
+    ['me','Dekha? Ab mujhe 11 baje Google nahi karna padega 😄']]}
+};
+const chat=document.getElementById('chat'),status=document.getElementById('waStatus');
+let run=0;
+function bubble(cls,text,extra){
+  const b=document.createElement('div');b.className='bubble '+cls;
+  if(extra&&extra.fwd){const f=document.createElement('div');f.className='fwd';f.textContent='↪ Forwarded';b.appendChild(f)}
+  if(extra&&extra.attach){const a=document.createElement('div');a.className='attach';a.textContent=extra.attach;b.appendChild(a)}
+  if(text){const s=document.createElement('span');s.textContent=text;b.appendChild(s)}
+  const t=document.createElement('span');t.className='t';t.textContent=now()+(cls==='me'?' ✓✓':'');b.appendChild(t);
+  chat.appendChild(b);chat.scrollTop=chat.scrollHeight;
+}
+async function play(k){
+  const my=++run,sc=STORY[k];chat.innerHTML='';
+  document.getElementById('stepTag').textContent=sc.tag;
+  document.getElementById('waName').textContent=sc.who;
+  const av=document.getElementById('av');av.className='av '+sc.av[1];
+  av.innerHTML=sc.av[1]==='mi'?'<svg width="18" height="18" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="32" r="12" fill="#f07360"/><path d="M22 72c0-18 12-26 28-26s28 8 28 26" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round"/></svg>':sc.av[0];
+  document.querySelectorAll('[data-st]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.st===k));
+  for(const [who,text,extra] of sc.msgs){
+    if(my!==run)return;
+    if(who==='them'){status.textContent='typing…';const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';chat.appendChild(ty);await sleep(1300);if(my!==run)return;ty.remove();status.textContent='online'}
+    else await sleep(500);
+    bubble(who,text,extra);
+  }
+}
+const chips=document.getElementById('storyChips');
+[['send','1 · You send it'],['report','2 · Maa sends a report'],['reply','3 · Maa replies']].forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.st=k;b.id='st-'+k;b.textContent=l;b.setAttribute('aria-pressed','false');b.onclick=()=>{stopAuto();play(k)};chips.appendChild(b)});
+const order=['send','report','reply'];let ai=0,timer=null;
+async function auto(){await play(order[ai%3]);ai++;timer=setTimeout(auto,4200)}
+function stopAuto(){clearTimeout(timer);timer=null}
+auto();
+
+// rotating wow line
+const WOW=["Explains Maa's blood report in simple Hindi.","Remembers her period dates for the gynae.","Turns her thali photo into protein numbers.","Reminds her of every pill, in her own words.","Listens at 3 am, when you're asleep in another city.","Makes one page for her doctor."];
+let wi=0;const wt=document.getElementById('wowText');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(()=>{wt.classList.add('swap');setTimeout(()=>{wi=(wi+1)%WOW.length;wt.textContent=WOW[wi];wt.classList.remove('swap')},350)},2800)}
+
+// Googling vs meetintune
+const vsBox=document.getElementById('vsBox');
+const VS={g:'<div class="browser"><div class="tabsbar">'+["TSH high meaning","is TSH 4.6 bad","vitamin D 18 danger","haemoglobin 10.8 women 50","thyroid symptoms list","vitamin D tablets best","TSH normal range age","…11 more"].map(t=>'<span>'+t+'</span>').join('')+'</div><div class="gbody"><div class="res"><b>Forum, 2016</b>"Mine was 4.6 and I…" (you close the tab)</div><div class="res"><b>Some blog</b>"10 scary signs your thyroid is…"</div><div class="res"><b>Another blog</b>Says the opposite of the first one.</div><p style="font-weight:800">11:47 pm. You know less than when you started.</p></div></div>',
+        m:'<div class="browser"><div class="reply"><div class="bubble them">Zyada tar sab range mein hai 👍 Do cheezein:\n• Haemoglobin 10.8 se 11.9 hua, March se behtar.\n• Vitamin D 18 hai (range 30–100). Doctor se poochiye supplement lena chahiye ya nahi.<span class="t">8:03</span></div></div><div class="gbody"><p style="font-weight:800">8:03 pm. Maa knows what her report says. You\'re finally asleep.</p></div></div>'};
+function showVs(k){vsBox.innerHTML=VS[k];document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k))}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>showVs(b.dataset.v));showVs('g');
+
+// tier list
+const tierS=document.getElementById('tierS');
+tierS.onclick=()=>{const on=tierS.getAttribute('aria-pressed')!=='true';tierS.setAttribute('aria-pressed',on);tierS.classList.toggle('revealed',on);document.getElementById('tierSText').innerHTML=on?'meetintune <span>every report explained, compared and remembered</span>':'Empty… for now. Tap to reveal.'};
+
+// message composer
+const drafts={
+  hinglish:"Maa, maine aapke liye ek cheez dhoondhi hai 🙂 meetintune WhatsApp pe hi hai, koi app nahi. Apni blood report ki photo bhejo, yeh simple Hindi mein samjhayega kya theek hai aur doctor se kya poochna hai. Period ki dates bhi yaad rakhega.\n\nYahan tap karke bas send dabana:\n"+joinLink,
+  hindi:"माँ, आपके लिए एक चीज़ मिली है 🙂 meetintune व्हाट्सऐप पर ही है, कोई ऐप नहीं। अपनी ब्लड रिपोर्ट की फ़ोटो भेजिए, यह आसान हिंदी में समझाएगा कि क्या ठीक है और डॉक्टर से क्या पूछना है। पीरियड की तारीख़ें भी याद रखेगा।\n\nयहाँ टैप करके बस भेजिए दबाइए:\n"+joinLink,
+  english:"Maa, I found something for you 🙂 meetintune works right inside WhatsApp, no app needed. Send it a photo of your blood report and it explains, in simple words, what's fine and what to ask the doctor. It remembers your period dates too.\n\nTap here and just press send:\n"+joinLink};
+let lang='hinglish';
+const textEl=document.getElementById('draftText'),sendBtn=document.getElementById('sendBtn'),heroSend=document.getElementById('heroSend'),copied=document.getElementById('copied');
+const shareUrl=()=>'https://wa.me/?text='+encodeURIComponent(drafts[lang]);
+function render(){textEl.textContent=drafts[lang];sendBtn.href=shareUrl();heroSend.href=shareUrl();copied.hidden=true;document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang))}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;render()});
+document.getElementById('copyBtn').addEventListener('click',()=>{
+  const sel=()=>{const r=document.createRange();r.selectNodeContents(textEl);const s=getSelection();s.removeAllRanges();s.addRange(r);copied.textContent='Selected: press copy';copied.hidden=false};
+  try{navigator.clipboard.writeText(drafts[lang]).then(()=>{copied.textContent='Copied';copied.hidden=false},sel)}catch(e){sel()}
+});
+render();
+
+// gentle reveal
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'))}
+</script>
+</body>
+</html>
